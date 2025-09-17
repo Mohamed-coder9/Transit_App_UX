@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Voyages{% endblock %}
+
+{% block sidebar %}
+    {% include 'vehicule/sidebar.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">🚚 Liste des Voyages</h2>
+        <div>
+            <a href="{% url 'new_voyage' %}" class="btn btn-primary me-2"><i class="bi bi-plus-circle"></i> Nouveau Voyage</a>
+            <button class="btn btn-warning me-2"><i class="bi bi-cash-coin"></i> Coût</button>
+            <button class="btn btn-success"><i class="bi bi-flag-checkered"></i> Fin Voyage</button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nº Voyage</th>
+                    <th>Date Départ</th>
+                    <th>Date Arrivée</th>
+                    <th>Chauffeur</th>
+                    <th>Véhicule</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>VY-001</td>
+                    <td>01/09/2025</td>
+                    <td>03/09/2025</td>
+                    <td>Moussa Diallo</td>
+                    <td>Toyota Hilux</td>
+                    <td><span class="badge bg-success">Terminé</span></td>
+                </tr>
+                <tr>
+                    <td>VY-002</td>
+                    <td>02/09/2025</td>
+                    <td>—</td>
+                    <td>Amadou Sy</td>
+                    <td>Mercedes Sprinter</td>
+                    <td><span class="badge bg-warning text-dark">En cours</span></td>
+                </tr>
+                <tr>
+                    <td>VY-003</td>
+                    <td>05/09/2025</td>
+                    <td>—</td>
+                    <td>Ibrahim Konaté</td>
+                    <td>Renault Master</td>
+                    <td><span class="badge bg-secondary">Prévu</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

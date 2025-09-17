@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouveau Voyage{% endblock %}
+
+{% block sidebar %}
+    {% include 'vehicule/sidebar.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">➕ Nouveau Voyage</h2>
+
+    <form>
+        <div class="row g-3">
+            <!-- Nº Voyage -->
+            <div class="col-md-4">
+                <label for="numeroVoyage" class="form-label">Nº Voyage</label>
+                <input type="text" class="form-control" id="numeroVoyage" placeholder="Ex: VY-001">
+            </div>
+
+            <!-- Véhicule -->
+            <div class="col-md-4">
+                <label for="vehicule" class="form-label">Véhicule</label>
+                <select id="vehicule" class="form-select">
+                    <option selected>-- Choisir --</option>
+                    <option>Toyota Hilux</option>
+                    <option>Mercedes Sprinter</option>
+                    <option>Renault Master</option>
+                </select>
+            </div>
+
+            <!-- Chauffeur -->
+            <div class="col-md-4">
+                <label for="chauffeur" class="form-label">Chauffeur</label>
+                <select id="chauffeur" class="form-select">
+                    <option selected>-- Choisir --</option>
+                    <option>Moussa Diallo</option>
+                    <option>Amadou Sy</option>
+                    <option>Ibrahim Konaté</option>
+                </select>
+            </div>
+
+            <!-- Client / Nº Expédition -->
+            <div class="col-md-6">
+                <label for="client" class="form-label">Client / Nº Expédition</label>
+                <input type="text" class="form-control" id="client" placeholder="Ex: EXP-2025-001">
+            </div>
+
+            <!-- Point départ -->
+            <div class="col-md-6">
+                <label for="pointDepart" class="form-label">Point de départ</label>
+                <input type="text" class="form-control" id="pointDepart" placeholder="Ex: Bamako">
+            </div>
+
+            <!-- Date départ -->
+            <div class="col-md-6">
+                <label for="dateDepart" class="form-label">Date départ</label>
+                <input type="date" class="form-control" id="dateDepart">
+            </div>
+
+            <!-- Destination -->
+            <div class="col-md-6">
+                <label for="destination" class="form-label">Destination</label>
+                <input type="text" class="form-control" id="destination" placeholder="Ex: Dakar">
+            </div>
+
+            <!-- Date arrivée estimative -->
+            <div class="col-md-6">
+                <label for="dateArrivee" class="form-label">Date arrivée estimative</label>
+                <input type="date" class="form-control" id="dateArrivee">
+            </div>
+
+            <!-- Motif -->
+            <div class="col-md-6">
+                <label for="motif" class="form-label">Motif</label>
+                <input type="text" class="form-control" id="motif" placeholder="Ex: Livraison marchandises">
+            </div>
+
+            <!-- Description -->
+            <div class="col-12">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control" id="description" rows="3" placeholder="Détails supplémentaires..."></textarea>
+            </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="mt-4 d-flex justify-content-end">
+            <button type="reset" class="btn btn-secondary me-2">Annuler</button>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

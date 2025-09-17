@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Expéditions{% endblock %}
+
+{% block sidebar %}
+    {% include 'dossier/sidebar.html' %}
+{% endblock %}
+
+{% block content %}
+<h2>Liste des expéditions</h2>
+<!-- Tableau ou autre contenu -->
+<main class="col-lg-10 col-md-12 content">
+        <div class="container py-4">
+            <div class="form-section">
+                <h2 class="mb-4">🚛 Ajouter un Transport</h2>
+                <form>
+                  <div class="row mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Type de Document</label>
+                      <div class="d-flex gap-3">
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="documentType" id="lta" value="lta" checked>
+                          <label class="form-check-label" for="lta">LTA</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="documentType" id="bl" value="bl">
+                          <label class="form-check-label" for="bl">BL</label>
+                        </div>
+                      </div>
+                      <input type="text" class="form-control mt-2" placeholder="Numéro LTA ou BL">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Chauffeur / Compagnie de Transport</label>
+                      <input type="text" class="form-control">
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Nº Conteneur</label>
+                      <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Moyen de Transport</label>
+                      <div class="d-flex gap-3">
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="transportType" id="camion" value="camion" checked>
+                          <label class="form-check-label" for="camion">Nº Camion</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="transportType" id="vol" value="vol">
+                          <label class="form-check-label" for="vol">Nº Vol</label>
+                        </div>
+                      </div>
+                      <input type="text" class="form-control mt-2" placeholder="Numéro Camion ou Vol">
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Charger les documents</label>
+                    <input type="file" class="form-control">
+                  </div>
+                  <hr class="my-4">
+                  <div class="d-flex justify-content-end gap-2">
+                    <button type="submit" class="btn btn-success">Ajouter</button>
+                    <a href="{% url 'transport' %}" class="btn btn-secondary">Annuler</a>
+                  </div>
+                </form>
+            </div>
+        </div>
+      </main>
+{% endblock %}

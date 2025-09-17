@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Expéditions{% endblock %}
+
+{% block sidebar %}
+    {% include 'dossier/sidebar.html' %}
+{% endblock %}
+
+{% block content %}
+<!-- Tableau ou autre contenu -->
+<div class="container-fluid mt-3">
+        <div class="d-flex justify-content-end mb-4">
+            <button type="button" class="btn btn-danger me-2">Supprimer</button>
+            <button type="button" class="btn btn-secondary me-2">Annuler</button>
+            <button type="button" class="btn btn-warning me-2">Modifier</button>
+            <button type="button" class="btn btn-info">Archiver</button>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        Informations du Dossier
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>N° Dossier:</strong> D-001</li>
+                        <li class="list-group-item"><strong>N° Expédition:</strong> E-001</li>
+                        <li class="list-group-item"><strong>Client:</strong> Client A</li>
+                        <li class="list-group-item"><strong>Désignation:</strong> Réparation de la carrosserie</li>
+                        <li class="list-group-item"><strong>Paid:</strong> Oui</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        Informations Administratives
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Date d'ouverture:</strong> 01/09/2025</li>
+                        <li class="list-group-item"><strong>Date de clôture:</strong> 05/09/2025</li>
+                        <li class="list-group-item"><strong>Responsable:</strong> John Doe</li>
+                        <li class="list-group-item"><strong>Statut:</strong> Clôturé</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active btn btn-primary" id="depenses-tab" data-bs-toggle="tab" data-bs-target="#depenses" type="button" role="tab" aria-controls="depenses" aria-selected="true">Dépenses</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link btn btn-secondary" id="prestations-tab" data-bs-toggle="tab" data-bs-target="#prestations" type="button" role="tab" aria-controls="prestations" aria-selected="false">Prestations</button>
+    </li>
+</ul>
+        <div class="tab-content mt-3" id="myTabContent">
+            <div class="tab-pane fade show active" id="depenses" role="tabpanel" aria-labelledby="depenses-tab">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">Libellé</th>
+                                <th scope="col">Montant</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Achat de pièces</td>
+                                <td>150,00 $</td>
+                            </tr>
+                            <tr>
+                                <td>Fournitures</td>
+                                <td>25,00 $</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="prestations" role="tabpanel" aria-labelledby="prestations-tab">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">Libellé</th>
+                                <th scope="col">Montant</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Main-d'œuvre (réparation)</td>
+                                <td>300,00 $</td>
+                            </tr>
+                            <tr>
+                                <td>Diagnostic</td>
+                                <td>50,00 $</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

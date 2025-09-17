@@ -1,0 +1,25 @@
+.sidebar {
+  min-height: 100vh;
+  background-color: #111827;
+  padding-top: 1rem;
+}
+
+.sidebar a {
+  color: #d1d5db;
+  padding: 12px 20px;
+  display: block;
+  text-decoration: none;
+  border-radius: 6px;
+  margin: 4px 8px;
+}
+
+.sidebar a:hover {
+  background-color: #2563eb;
+  color: #fff;
+}
+
+@media (max-width: 991px) {
+  .sidebar {
+    display: none;
+  }
+}

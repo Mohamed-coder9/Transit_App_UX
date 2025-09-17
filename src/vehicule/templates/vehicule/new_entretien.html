@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Voyages{% endblock %}
+
+{% block sidebar %}
+    {% include 'vehicule/sidebar.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+        <h2 class="mb-4">Ajouter un Entretien</h2>
+        <form>
+            <div class="mb-3">
+                <label for="vehicule" class="form-label">Véhicule</label>
+                <input type="text" class="form-control" id="vehicule" required>
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <input type="text" class="form-control" id="description" placeholder="Ex: Vidange et filtre à huile" required>
+            </div>
+            <div class="mb-3">
+                <label for="typeIntervention" class="form-label">Type d'intervention</label>
+                <select class="form-select" id="typeIntervention" required>
+                    <option selected disabled value="">Sélectionner un type...</option>
+                    <option>Réparation</option>
+                    <option>Maintenance préventive</option>
+                    <option>Inspection</option>
+                    <option>Changement de pneus</option>
+                    <option>Autre</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="date" class="form-label">Date</label>
+                <input type="date" class="form-control" id="date" required>
+            </div>
+            <div class="mb-3">
+                <label for="cout" class="form-label">Coût</label>
+                <input type="number" class="form-control" id="cout" required>
+            </div>
+            <div class="mb-3">
+                <label for="fournisseur" class="form-label">Fournisseur</label>
+                <input type="text" class="form-control" id="fournisseur">
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="button" class="btn btn-secondary me-2">Annuler</button>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+
+
+
+
+
+

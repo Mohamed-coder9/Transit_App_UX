@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Clôture Voyage{% endblock %}
+
+{% block sidebar %}
+    {% include 'vehicule/sidebar.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">✅ Clôture de Voyage</h2>
+
+    <form>
+        <div class="row g-3">
+            <!-- Nº Voyage -->
+            <div class="col-md-6">
+                <label for="numeroVoyage" class="form-label">Nº Voyage</label>
+                <input type="text" class="form-control" id="numeroVoyage" placeholder="Ex: VY-001">
+            </div>
+
+            <!-- Date arrivée réelle -->
+            <div class="col-md-6">
+                <label for="dateArrivee" class="form-label">Date d'arrivée réelle</label>
+                <input type="date" class="form-control" id="dateArrivee">
+            </div>
+
+            <!-- Montant voyage -->
+            <div class="col-md-6">
+                <label for="montant" class="form-label">Montant du voyage</label>
+                <input type="number" class="form-control" id="montant" placeholder="Ex: 200000">
+            </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="mt-4 d-flex justify-content-end">
+            <button type="reset" class="btn btn-secondary me-2">Annuler</button>
+            <button type="submit" class="btn btn-success">Clôturer</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

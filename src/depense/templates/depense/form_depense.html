@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Expéditions{% endblock %}
+
+{% block sidebar %}
+    {% include 'depense/sidebar.html' %}
+{% endblock %}
+
+{% block content %}
+<h2>Liste des expéditions</h2>
+<!-- Tableau ou autre contenu -->
+  <main class="form-container">
+    <h2 class="mb-4">Ajouter une dépense / entrée</h2>
+    <form id="expenseForm">
+
+      <div class="mb-3">
+        <label for="dossier_no" class="form-label">N° Dossier</label>
+        <input type="text" class="form-control" id="dossier_no" name="dossier_no">
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-8">
+          <label for="client_name" class="form-label">Nom & Prénom</label>
+          <input type="text" class="form-control" id="client_name" name="client_name">
+        </div>
+        <div class="col-md-4">
+          <label for="client_piece_no" class="form-label">N° pièce</label>
+          <input type="text" class="form-control" id="client_piece_no" name="client_piece_no">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="arrival_id" class="form-label">N° Expédition</label>
+        <input type="text" class="form-control" id="arrival_id" name="arrival_id">
+      </div>
+
+      <hr class="my-4">
+
+      <h5 class="mb-3">Motifs et montants <span class="muted">(ajoute autant que nécessaire)</span></h5>
+      <div id="items-container">
+        <div class="item-row">
+          <input type="text" class="form-control" name="motif[]" placeholder="Motif (ex: lavage)">
+          <input type="number" class="form-control" name="amount[]" placeholder="Montant (ex: 5000)">
+          <button type="button" class="btn btn-secondary btn-sm btn-suppr" onclick="removeRow(this)">Supprimer</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-secondary mt-2" id="addItem">Ajouter un autre motif</button>
+
+      <div class="d-flex justify-content-end gap-2 mt-4">
+        <a href="{% url 'depense' %}" class="btn btn-secondary">Annuler</a>
+        <button type="submit" class="btn btn-primary">Soumettre</button>
+      </div>
+
+    </form>
+</main>
+{% endblock %}

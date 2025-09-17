@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Voyages{% endblock %}
+
+{% block sidebar %}
+    {% include 'vehicule/sidebar.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-3">
+        <div class="row align-items-center mb-4">
+            <div class="col-md-8">
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Rechercher" aria-label="Rechercher">
+                    <button class="btn btn-outline-primary" type="submit">Rechercher</button>
+                </form>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="{% url 'new_entretien' %}" type="button" class="btn btn-primary">Nouveau Entretien</a>
+            </div>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">N° Véhicule</th>
+                        <th scope="col">Type Entretien</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TN-123-ABC</td>
+                        <td>Vidange</td>
+                        <td>04/09/2025</td>
+                        <td><a href="#" class="btn btn-sm btn-info">Voir</a></td>
+                    </tr>
+                    <tr>
+                        <td>TN-456-DEF</td>
+                        <td>Changement de pneus</td>
+                        <td>01/09/2025</td>
+                        <td><a href="#" class="btn btn-sm btn-info">Voir</a></td>
+                    </tr>
+                    <tr>
+                        <td>TN-789-GHI</td>
+                        <td>Réparation de freins</td>
+                        <td>28/08/2025</td>
+                        <td><a href="#" class="btn btn-sm btn-info">Voir</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
+
+
+
+
+
+
+
